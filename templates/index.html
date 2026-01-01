@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prédicteur de Churn – Démo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        
+        .intro {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        form {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        label {
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        input[type="text"],
+        input[type="number"] {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Prédicteur de Churn – Démo</h1>
+        <span class="badge">Apprentissage Automatique</span>
+        
+        <div class="intro">
+            <strong>Objectif :</strong> Prédire le risque qu'un client résilie son abonnement (churn).
+            <br><br>
+            Remplissez le formulaire ci-dessous avec les informations du client. Le modèle évaluera 
+            la probabilité de départ et fournira une recommandation commerciale adaptée.
+        </div>
+        
+        <form method="POST" action="/predict">
+            <div class="features-grid">
+                {% for feature in features %}
+                <div class="form-group">
+                    <label for="{{ feature }}">
+                        {% if feature == 'Gender' %}Genre (Male/Female)
+                        {% elif feature == 'SeniorCitizen' %}Senior (0=Non, 1=Oui)
+                        {% elif feature == 'Tenure' %}Ancienneté (mois)
+                        {% elif feature == 'ContractType' %}Type de contrat
+                        {% elif feature == 'MonthlyCharges' %}Charges mensuelles (€)
+                        {% elif feature == 'TotalCharges' %}Charges totales (€)
+                        {% else %}{{ feature }}
+                        {% endif %}
+                    </label>
+                    <input type="text" id="{{ feature }}" name="{{ feature }}" 
+                           placeholder="{% if feature == 'Gender' %}Male ou Female{% elif feature == 'SeniorCitizen' %}0 ou 1{% elif feature == 'Tenure' %}Ex: 12{% elif feature == 'ContractType' %}Month-to-month, One year, Two year{% elif feature == 'MonthlyCharges' %}Ex: 65.5{% elif feature == 'TotalCharges' %}Ex: 786.0{% endif %}" 
+                           required>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <button type="submit">🔮 Prédire le risque de churn</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "accuracy": 1.0,
+  "f1_score": 1.0,
+  "n_samples": 10,
+  "n_train": 8,
+  "n_test": 2,
+  "target_col": "Churn",
+  "feature_cols": [
+    "Gender",
+    "SeniorCitizen",
+    "Tenure",
+    "ContractType",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "numeric_features": [
+    "SeniorCitizen",
+    "Tenure",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "categorical_features": [
+    "Gender",
+    "ContractType"
+  ]
+}
